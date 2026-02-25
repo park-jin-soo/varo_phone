@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>바로피트니스 원고 생성기</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --primary: #00c7ac;
+  --bg: #0d0d10;
+  --surface: #1a1a1e;
+  --border: rgba(255,255,255,0.08);
+  --text: #ffffff;
+  --muted: #9ca3af;
+  --header-h: 58px;
+  --footer-h: calc(70px + env(safe-area-inset-bottom, 0px));
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { height: 100%; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  line-height: 1;
+  font-size: 20px;
+}
+
+/* ── HEADER ── */
+.app-header {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding-left: 16px; padding-right: 16px;
+  z-index: 100;
+}
+.logo-wrap { display: flex; align-items: center; gap: 10px; }
+.logo-icon {
+  width: 36px; height: 36px; background: var(--primary); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; color: #0d0d10; flex-shrink: 0;
+}
+.logo-title { font-size: 14px; font-weight: 700; line-height: 1.2; }
+.logo-sub { font-size: 11px; color: var(--primary); }
+.hdr-btn {
+  width: 40px; height: 40px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); cursor: pointer; flex-shrink: 0;
+}
+
+/* ── MAIN ── */
+.main {
+  margin-top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+  margin-bottom: var(--footer-h);
+  padding: 14px 14px 20px;
+}
+
+/* ── STATUS BAR ── */
+.status-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; background: rgba(0,199,172,0.06);
+  border: 1px solid rgba(0,199,172,0.15); border-radius: 10px;
+  margin-bottom: 14px;
+}
+.status-dot {
+  width: 8px; height: 8px; background: var(--primary); border-radius: 50%;
+  animation: pulse 2s infinite; flex-shrink: 0;
+}
+.status-counts { margin-left: auto; font-size: 11px; color: var(--muted); }
+.status-counts b { color: var(--primary); }
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 16px; margin-bottom: 14px;
+}
+.card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.step-badge {
+  width: 26px; height: 26px; background: rgba(0,199,172,0.15); color: var(--primary);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.card-title { font-size: 15px; font-weight: 700; }
+.card-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+
+/* ── CATEGORY GRID ── */
+.cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cat-card {
+  background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px;
+  padding: 11px 10px; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; min-height: 50px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.cat-card.has-selection { border-color: rgba(0,199,172,0.4); background: rgba(0,199,172,0.05); }
+.cat-icon {
+  width: 30px; height: 30px; background: rgba(255,255,255,0.05); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; color: var(--muted); flex-shrink: 0;
+}
+.cat-card.has-selection .cat-icon { background: rgba(0,199,172,0.15); color: var(--primary); }
+.cat-label { font-size: 12px; font-weight: 600; line-height: 1.3; }
+
+/* ── TAGS ── */
+.tags-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tag {
+  background: var(--primary); color: #0d0d10;
+  padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; gap: 4px; max-width: 100%;
+}
+.tag-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 140px; }
+.tag-rm { background: none; border: none; cursor: pointer; color: #0d0d10; padding: 0; display: flex; align-items: center; }
+
+/* ── BUTTONS ── */
+.btn {
+  width: 100%; border: none; border-radius: 12px; padding: 13px;
+  font-size: 14px; font-weight: 700; font-family: 'Noto Sans KR', sans-serif;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: opacity 0.15s; -webkit-appearance: none;
+}
+.btn:active { opacity: 0.8; }
+.btn:disabled { opacity: 0.45; pointer-events: none; }
+.btn-p { background: var(--primary); color: #0d0d10; }
+.btn-s { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+/* ── FOOTER ── */
+.app-footer {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--bg); border-top: 1px solid var(--border);
+  padding: 12px 14px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom, 12px));
+  z-index: 100;
+}
+.footer-btn {
+  width: 100%; height: 52px; border: none; border-radius: 14px;
+  background: var(--primary); color: #0d0d10;
+  font-size: 16px; font-weight: 900; font-family: 'Noto Sans KR', sans-serif;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: opacity 0.15s; -webkit-appearance: none;
+}
+.footer-btn:active { opacity: 0.85; }
+.footer-btn:disabled { opacity: 0.45; pointer-events: none; }
+
+/* ── TITLE ITEMS ── */
+.title-item {
+  background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 13px 12px; margin-bottom: 8px; cursor: pointer;
+  display: flex; align-items: flex-start; gap: 10px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.title-item.selected { border-color: var(--primary); background: rgba(0,199,172,0.07); }
+.title-item .t-text { font-size: 13px; font-weight: 500; line-height: 1.5; flex: 1; word-break: keep-all; }
+.title-item .t-icon { color: var(--muted); font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.title-item.selected .t-icon { color: var(--primary); }
+.title-section-label {
+  font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 10px; margin-top: 14px;
+}
+
+/* ── MODALS ── */
+.modal {
+  position: fixed; inset: 0; z-index: 200;
+  background: var(--bg); display: none; flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.modal.open { display: flex; }
+.modal-hdr {
+  padding: 14px 14px 12px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+  background: var(--bg);
+}
+.modal-back { background: none; border: none; cursor: pointer; color: var(--muted); display: flex; align-items: center; padding: 4px; }
+.modal-ttl { font-size: 16px; font-weight: 700; flex: 1; }
+.modal-ok {
+  background: var(--primary); color: #0d0d10; border: none; border-radius: 10px;
+  padding: 8px 16px; font-size: 13px; font-weight: 700;
+  font-family: 'Noto Sans KR', sans-serif; cursor: pointer;
+}
+.modal-body { flex: 1; overflow-y: auto; padding: 14px; -webkit-overflow-scrolling: touch; }
+.modal-footer {
+  padding: 12px 14px; border-top: 1px solid var(--border); flex-shrink: 0;
+  padding-bottom: max(12px, env(safe-area-inset-bottom, 12px));
+  background: var(--bg);
+}
+
+/* ── ITEM GRID (modal) ── */
+.item-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.item-card {
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 12px; cursor: pointer; display: flex; align-items: center; gap: 6px; min-height: 48px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.item-card.sel { border-color: var(--primary); background: rgba(0,199,172,0.07); }
+.item-card .i-text { font-size: 13px; font-weight: 500; line-height: 1.3; flex: 1; word-break: keep-all; }
+.item-card .i-chk { color: var(--primary); font-size: 18px; flex-shrink: 0; }
+
+/* ── OUTPUT AREA ── */
+.output-block { margin-bottom: 18px; }
+.output-block-header {
+  font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 8px;
+  padding: 7px 10px; background: rgba(0,199,172,0.08); border-radius: 8px;
+  line-height: 1.4;
+}
+.output-textarea {
+  width: 100%; background: #111115; border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px; color: var(--text); font-size: 14px; font-family: 'Noto Sans KR', sans-serif;
+  line-height: 1.8; resize: none; outline: none; -webkit-overflow-scrolling: touch;
+  white-space: pre-wrap; display: block; min-height: 350px;
+}
+.output-textarea:focus { border-color: rgba(0,199,172,0.3); }
+.copy-one-btn {
+  width: 100%; margin-top: 8px; background: rgba(0,199,172,0.12);
+  border: 1px solid rgba(0,199,172,0.25); color: var(--primary); border-radius: 10px;
+  padding: 11px; font-size: 13px; font-weight: 700; font-family: 'Noto Sans KR', sans-serif;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+  -webkit-appearance: none;
+}
+.copy-one-btn:active { opacity: 0.75; }
+
+/* ── LOADING OVERLAY ── */
+.loading-ov {
+  position: fixed; inset: 0; background: rgba(13,13,16,0.88);
+  z-index: 400; display: none; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px;
+  padding: 24px; text-align: center;
+}
+.loading-ov.on { display: flex; }
+.spin-ring {
+  width: 52px; height: 52px; border: 3px solid rgba(0,199,172,0.2);
+  border-top-color: var(--primary); border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.loading-msg { font-size: 14px; font-weight: 600; color: var(--muted); line-height: 1.5; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: calc(var(--footer-h) + 12px); left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: var(--primary); color: #0d0d10; padding: 10px 20px;
+  border-radius: 20px; font-size: 13px; font-weight: 700;
+  opacity: 0; transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none; z-index: 500; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── INPUT ── */
+.inp {
+  width: 100%; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 13px 14px; color: var(--text);
+  font-size: 16px; font-family: 'Noto Sans KR', sans-serif; outline: none; -webkit-appearance: none;
+}
+.inp:focus { border-color: var(--primary); }
+
+/* ── TOGGLE ── */
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+.toggle { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+.toggle input { display: none; }
+.toggle-sl {
+  position: absolute; inset: 0; background: rgba(255,255,255,0.1);
+  border-radius: 24px; cursor: pointer; transition: background 0.2s;
+}
+.toggle-sl::after {
+  content: ''; position: absolute; left: 2px; top: 2px;
+  width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: transform 0.2s;
+}
+.toggle input:checked + .toggle-sl { background: var(--primary); }
+.toggle input:checked + .toggle-sl::after { transform: translateX(20px); }
+
+/* ── SETTINGS INFO BOX ── */
+.info-box {
+  padding: 14px; background: rgba(0,199,172,0.05);
+  border: 1px solid rgba(0,199,172,0.15); border-radius: 12px;
+}
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.stat-cell {
+  background: var(--surface); border-radius: 10px; padding: 14px; text-align: center;
+}
+.stat-num { font-size: 28px; font-weight: 900; color: var(--primary); }
+.stat-lbl { font-size: 12px; color: var(--muted); }
+
+/* ── ANIMATIONS ── */
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.spin-icon { animation: spin 0.9s linear infinite; display: inline-block; }
+
+/* ── LOADING STATE ── */
+.gen-loading {
+  display: none; align-items: center; gap: 10px; padding: 11px 12px;
+  background: rgba(0,199,172,0.08); border: 1px solid rgba(0,199,172,0.2);
+  border-radius: 10px; margin-top: 12px;
+}
+.gen-loading.on { display: flex; }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="app-header">
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <span class="material-symbols-outlined">fitness_center</span>
+    </div>
+    <div>
+      <div class="logo-title">바로피트니스 동탄</div>
+      <div class="logo-sub">블로그 원고 생성기</div>
+    </div>
+  </div>
+  <button class="hdr-btn" onclick="openSettings()">
+    <span class="material-symbols-outlined">settings</span>
+  </button>
+</header>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+  <!-- Status -->
+  <div class="status-bar">
+    <div class="status-dot"></div>
+    <span style="font-size:12px; color:var(--muted);">제미나이 엔진 온라인</span>
+    <div class="status-counts">금주 <b id="w-count">0</b>건 · 이번 달 <b id="m-count">0</b>건</div>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="step-badge">1</div>
+      <span class="card-title">운동계기 선택</span>
+    </div>
+    <div class="cat-grid" id="goal-cat-grid"></div>
+    <div id="goals-tags-wrap" style="display:none;">
+      <div style="font-size:12px; font-weight:700; color:var(--muted); margin-top:12px; margin-bottom:6px;">선택된 운동계기</div>
+      <div class="tags-wrap" id="goals-tags"></div>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="step-badge">2</div>
+      <span class="card-title">메인 키워드 선택</span>
+    </div>
+    <div class="cat-grid" id="kw-cat-grid"></div>
+    <div id="kws-tags-wrap" style="display:none;">
+      <div style="font-size:12px; font-weight:700; color:var(--muted); margin-top:12px; margin-bottom:6px;">선택된 메인 키워드</div>
+      <div class="tags-wrap" id="kws-tags"></div>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="step-badge">3</div>
+      <span class="card-title">제목 생성하기</span>
+    </div>
+    <p class="card-desc">운동계기와 메인 키워드를 활용해 SEO 최적화된 제목을 생성합니다.</p>
+    <button class="btn btn-p" id="gen-title-btn" onclick="generateTitles()">
+      <span class="material-symbols-outlined">auto_awesome</span>제목 생성하기
+    </button>
+    <div class="gen-loading" id="title-loading">
+      <span class="material-symbols-outlined spin-icon" style="color:var(--primary);">sync</span>
+      <span style="font-size:13px;">제목을 생성하고 있습니다...</span>
+    </div>
+    <div id="titles-section" style="display:none; margin-top:14px;">
+      <div class="title-section-label">생성된 제목 (10개) — 사용할 제목을 선택하세요</div>
+      <div id="titles-list"></div>
+    </div>
+    <div id="sel-titles-wrap" style="display:none; margin-top:12px;">
+      <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">선택된 제목 (<span id="sel-title-cnt">0</span>개)</div>
+      <div class="tags-wrap" id="sel-titles-tags"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="app-footer">
+  <button class="footer-btn" id="main-gen-btn" onclick="generateBlog()">
+    <span class="material-symbols-outlined">bolt</span>블로그 원고 생성하기
+  </button>
+</footer>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<!-- ── LOADING ── -->
+<div class="loading-ov" id="loading-ov">
+  <div class="spin-ring"></div>
+  <div class="loading-msg" id="loading-msg">원고를 생성하고 있습니다...</div>
+</div>
+
+<!-- ── SETTINGS MODAL ── -->
+<div class="modal" id="modal-settings">
+  <div class="modal-hdr">
+    <button class="modal-back" onclick="closeModal('modal-settings')">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+    <span class="modal-ttl">설정</span>
+  </div>
+  <div class="modal-body">
+    <div style="margin-bottom:18px;">
+      <label style="display:block; font-size:13px; font-weight:700; color:var(--muted); margin-bottom:8px;">제미나이(Gemini) API 키</label>
+      <input type="password" id="api-key" class="inp" placeholder="Gemini API 키를 입력하세요..." autocomplete="off" oninput="onApiKeyInput()"/>
+    </div>
+    <div class="toggle-row">
+      <span style="font-size:14px; font-weight:500;">API 키 항상 기억하기</span>
+      <label class="toggle">
+        <input type="checkbox" id="remember-chk" onchange="onRememberChange()"/>
+        <span class="toggle-sl"></span>
+      </label>
+    </div>
+    <div class="info-box" style="margin-top:16px;">
+      <div style="font-size:12px; color:var(--primary); font-weight:700; margin-bottom:4px;">엔진 상태</div>
+      <div style="font-size:13px; color:var(--muted); line-height:1.5; font-style:italic;">"Gemini 2.5 Flash를 통해 고성능 피트니스 콘텐츠를 생성할 준비가 되었습니다."</div>
+    </div>
+    <div style="margin-top:20px;">
+      <div style="font-size:13px; font-weight:700; margin-bottom:10px;">발행 통계</div>
+      <div class="stat-grid">
+        <div class="stat-cell">
+          <div class="stat-num" id="s-w-count">0</div>
+          <div class="stat-lbl">금주 발행</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num" id="s-m-count">0</div>
+          <div class="stat-lbl">이번 달 발행</div>
+        </div>
+      </div>
+    </div>
+    <a href="https://open.kakao.com/o/sO9dw7Ug" target="_blank" style="display:block; text-decoration:none; margin-top:20px;">
+      <div style="background:rgba(0,199,172,0.07); border:1px solid rgba(0,199,172,0.2); border-radius:12px; padding:14px;">
+        <div style="font-size:13px; font-weight:700; margin-bottom:4px;">매장 마케팅</div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">블로그 원고 자동화 교육 및 제작문의</div>
+        <div style="background:var(--primary); color:#0d0d10; border-radius:8px; padding:9px; text-align:center; font-size:13px; font-weight:700;">카카오 채널 문의하기 →</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- ── GOAL MODAL ── -->
+<div class="modal" id="modal-goal">
+  <div class="modal-hdr">
+    <button class="modal-back" onclick="closeGoalModal()">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+    <span class="modal-ttl" id="goal-modal-title">운동계기 선택</span>
+    <button class="modal-ok" onclick="confirmGoals()">선택 완료</button>
+  </div>
+  <div class="modal-body">
+    <div style="font-size:12px; color:var(--muted); margin-bottom:12px;">여러 개 선택 가능합니다</div>
+    <div class="item-grid" id="goal-items"></div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-p" onclick="confirmGoals()">
+      <span class="material-symbols-outlined">check_circle</span>선택 완료
+    </button>
+  </div>
+</div>
+
+<!-- ── KEYWORD MODAL ── -->
+<div class="modal" id="modal-kw">
+  <div class="modal-hdr">
+    <button class="modal-back" onclick="closeKwModal()">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+    <span class="modal-ttl" id="kw-modal-title">키워드 선택</span>
+    <button class="modal-ok" onclick="confirmKws()">선택 완료</button>
+  </div>
+  <div class="modal-body">
+    <div style="font-size:12px; color:var(--muted); margin-bottom:12px;" id="kw-modal-desc"></div>
+    <div class="item-grid" id="kw-items"></div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-p" onclick="confirmKws()">
+      <span class="material-symbols-outlined">check_circle</span>선택 완료
+    </button>
+  </div>
+</div>
+
+<!-- ── OUTPUT MODAL ── -->
+<div class="modal" id="modal-output">
+  <div class="modal-hdr">
+    <button class="modal-back" onclick="closeModal('modal-output')">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+    <span class="modal-ttl" id="output-modal-title">생성 완료</span>
+    <button class="modal-ok" style="display:flex; align-items:center; gap:4px;" onclick="copyAllOutputs()">
+      <span class="material-symbols-outlined" style="font-size:16px;">content_copy</span>전체복사
+    </button>
+  </div>
+  <div class="modal-body" id="output-body" style="padding:12px;"></div>
+  <div class="modal-footer">
+    <div style="font-size:12px; color:var(--muted); text-align:center; margin-bottom:8px;">
+      📋 네이버 블로그 스마트에디터에 붙여넣기 하세요
+    </div>
+    <button class="btn btn-p" id="copy-all-btn" onclick="copyAllOutputs()">
+      <span class="material-symbols-outlined">content_copy</span>전체 복사하기
+    </button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+const GEMINI_MODEL = 'gemini-2.5-flash';
+const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+
+const exerciseGoals = {
+  1: { title: '신체적 건강', icon: 'fitness_center', items: ['체중 감량','근력 증진','체력 향상','기초 대사량 증가','면역력 강화','혈액 순환','유연성 확보','심폐 기능 강화','소화 기능 개선','신체 정렬'] },
+  2: { title: '외형적 변화', icon: 'face', items: ['바디프로필 촬영','옷 맵시','자존감 회복','피부 개선','자세 교정','특정 부위 관리','얼굴 부기 제거','근육 선명도','젊음 유지','자기 관리의 증거'] },
+  3: { title: '정신 건강', icon: 'psychology', items: ['스트레스 해소','우울감 완화','무기력증 극복','정서적 안정','성취감 경험','불안감 해소','인내심 양성','공격성 표출','자기 효능감','심리적 회복탄력성'] },
+  4: { title: '생활 습관', icon: 'event', items: ['규칙적인 생활','사회적 교류','전문가의 도움','건강한 취미','주변의 자극','의지의 한계','가족의 권유','트렌드 동참','나쁜 습관 단절','스마트폰 사용 절제'] },
+  5: { title: '특정 목표', icon: 'flag', items: ['출산 후 회복','스포츠 보조','버킷리스트','결혼식 준비','휴가 준비','체력 시험','수술 후 재활','해외 여행 대비','직업적 필요','나만의 시간'] },
+  6: { title: '인지/두뇌 건강', icon: 'psychology_alt', items: ['집중력 향상','기억력 유지','창의적 사고','치매 예방','뇌 피로 해소','인지 속도 개선','학습 능력 향상','정신적 명확성','수면의 질 개선','도파민 조절'] },
+  7: { title: '자기 계발', icon: 'trending_up', items: ['자기 관리의 증명','성실함의 척도','한계 돌파','리더십 함양','시간 관리','긍정적 태도','자기 주도성','경제적 가치','롤모델 되기','삶의 활력'] },
+  8: { title: '질환 예방', icon: 'elderly', items: ['만성 통증 관리','성인병 예방','골다공증 예방','독립적인 노후','의료비 절감','갱년기 극복','관절 건강 유지','장수 가능성','일상의 활력','근감소증 대비'] }
+};
+
+const keywords = {
+  1: { title: '동탄 통합 키워드', icon: 'tag', desc: '가장 기본이 되며 검색량이 가장 높은 조합입니다.', items: ['동탄 헬스장','동탄 피트니스','동탄 PT','동탄 피티','동탄 개인레슨','동탄 필라테스','동탄 기구필라테스','동탄 체형교정','동탄 요가','동탄 플라잉요가','동탄 임산부요가','동탄 줌바','동탄 줌바댄스','동탄 다이어트댄스'] },
+  2: { title: '구역/상권 키워드', icon: 'location_on', desc: '1동탄 핵심 상권 지명을 활용해 실거주자 및 직장인을 타겟팅합니다.', items: ['동탄 북광장 헬스장','북광장 PT','북광장 필라테스','북광장 요가','북광장 줌바','동탄 남광장 헬스장','남광장 PT','남광장 필라테스','남광장 요가','남광장 줌바','동탄 센트럴파크 헬스장','센트럴파크 PT','센트럴파크 필라테스','센트럴파크 요가','메타폴리스 헬스장','메타폴리스 PT','타임테라스 필라테스','메타폴리스 요가','반송동 헬스장','반송동 PT','반송동 필라테스','능동 헬스장','능동 PT','능동 요가','석우동 헬스장','석우동 PT'] },
+  3: { title: '타겟/목적 키워드', icon: 'groups', desc: '사용자의 구체적인 상황에 맞춘 키워드들입니다.', items: ['동탄 여성전용 헬스장','동탄 여성전용 필라테스','반송동 산후요가','동탄역 인근 요가','석우동 직장인 PT','북광장 퇴근 후 요가','남광장 직장인 헬스','동탄 시설 좋은 헬스장','동탄 주차 편한 필라테스','반송동 깨끗한 요가원','동탄 가성비 헬스장','동탄 필라테스 이벤트','동탄 최저가 PT','반송동 헬스장 할인'] },
+  4: { title: '롱테일 키워드', icon: 'trending_up', desc: '블로그 제목이나 본문에 녹여내기 좋은 조합입니다.', items: ['동탄 북광장 PT 제대로 가르치는 곳','반송동 기구 필라테스 가격 및 시설 비교','동탄 남광장 근처 다이어트 줌바댄스 추천','동탄 센트럴파크 요가 원데이 클래스','석우동 직장인을 위한 점심시간 PT/요가'] }
+};
+
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+let selectedGoals = [];
+let tempGoals = [];
+let selectedKws = [];
+let tempKws = [];
+let currentTitles = [];
+let selectedTitles = [];
+let generatedOutputs = []; // [{title, text}]
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  loadApiKey();
+  updateCounts();
+  renderGoalCatGrid();
+  renderKwCatGrid();
+});
+
+// ══════════════════════════════════════════
+// API KEY
+// ══════════════════════════════════════════
+function loadApiKey() {
+  const saved = localStorage.getItem('gemini_api_key');
+  const remember = localStorage.getItem('remember_api_key') === 'true';
+  if (saved && remember) {
+    document.getElementById('api-key').value = saved;
+    document.getElementById('remember-chk').checked = true;
+  } else {
+    document.getElementById('remember-chk').checked = remember;
+  }
+}
+function onApiKeyInput() {
+  const chk = document.getElementById('remember-chk');
+  const val = document.getElementById('api-key').value;
+  if (chk.checked) localStorage.setItem('gemini_api_key', val);
+}
+function onRememberChange() {
+  const chk = document.getElementById('remember-chk');
+  const val = document.getElementById('api-key').value;
+  if (chk.checked) {
+    localStorage.setItem('gemini_api_key', val);
+    localStorage.setItem('remember_api_key', 'true');
+  } else {
+    localStorage.removeItem('gemini_api_key');
+    localStorage.setItem('remember_api_key', 'false');
+  }
+}
+function getApiKey() { return document.getElementById('api-key').value.trim(); }
+
+// ══════════════════════════════════════════
+// PUBLICATION COUNTS
+// ══════════════════════════════════════════
+function addPublicationLog(title) {
+  const now = new Date();
+  const logs = JSON.parse(localStorage.getItem('publication_logs') || '[]');
+  logs.push({ title, date: now.toISOString(), timestamp: now.getTime() });
+  const cutoff = now.getTime() - 365 * 86400000;
+  localStorage.setItem('publication_logs', JSON.stringify(logs.filter(l => l.timestamp >= cutoff)));
+  updateCounts();
+}
+function updateCounts() {
+  const logs = JSON.parse(localStorage.getItem('publication_logs') || '[]');
+  const now = new Date();
+  const day = now.getDay();
+  const monday = new Date(now);
+  monday.setDate(now.getDate() - (day === 0 ? 6 : day - 1));
+  monday.setHours(0,0,0,0);
+  const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
+  const wk = logs.filter(l => new Date(l.date) >= monday).length;
+  const mo = logs.filter(l => new Date(l.date) >= firstDay).length;
+  ['w-count','s-w-count'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = wk; });
+  ['m-count','s-m-count'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = mo; });
+}
+
+// ══════════════════════════════════════════
+// GEMINI API
+// ══════════════════════════════════════════
+async function callGemini(prompt, apiKey) {
+  const res = await fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.7, topK: 40, topP: 0.95, maxOutputTokens: 8192 }
+    })
+  });
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.error?.message || 'API 호출 실패');
+  }
+  const data = await res.json();
+  return data.candidates[0].content.parts[0].text;
+}
+
+// ══════════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════════
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function openSettings() {
+  updateCounts();
+  openModal('modal-settings');
+}
+
+// ══════════════════════════════════════════
+// GOAL CATEGORY GRID
+// ══════════════════════════════════════════
+function renderGoalCatGrid() {
+  const grid = document.getElementById('goal-cat-grid');
+  grid.innerHTML = Object.entries(exerciseGoals).map(([k, v]) => `
+    <div class="cat-card" id="gcat-${k}" onclick="openGoalModal(${k})">
+      <div class="cat-icon"><span class="material-symbols-outlined">${v.icon}</span></div>
+      <span class="cat-label">${v.title}</span>
+    </div>
+  `).join('');
+}
+function openGoalModal(category) {
+  tempGoals = [...selectedGoals];
+  const data = exerciseGoals[category];
+  document.getElementById('goal-modal-title').textContent = data.title + ' 선택';
+  document.getElementById('goal-items').innerHTML = data.items.map((item, i) => {
+    const sel = tempGoals.includes(item);
+    return `<div class="item-card${sel?' sel':''}" id="gi-${category}-${i}" onclick="toggleGoalItem(${category},${i},'${escAttr(item)}')">
+      <span class="i-text">${item}</span>
+      <span class="material-symbols-outlined i-chk" style="${sel?'':'display:none'}">check_circle</span>
+    </div>`;
+  }).join('');
+  openModal('modal-goal');
+}
+function toggleGoalItem(cat, idx, item) {
+  const el = document.getElementById(`gi-${cat}-${idx}`);
+  const chk = el.querySelector('.i-chk');
+  const i = tempGoals.indexOf(item);
+  if (i > -1) { tempGoals.splice(i, 1); el.classList.remove('sel'); chk.style.display = 'none'; }
+  else { tempGoals.push(item); el.classList.add('sel'); chk.style.display = ''; }
+}
+function confirmGoals() {
+  selectedGoals = [...tempGoals];
+  closeGoalModal();
+  renderGoalTags();
+}
+function closeGoalModal() {
+  closeModal('modal-goal');
+  tempGoals = [];
+}
+function renderGoalTags() {
+  const wrap = document.getElementById('goals-tags-wrap');
+  const tags = document.getElementById('goals-tags');
+  if (selectedGoals.length === 0) { wrap.style.display = 'none'; return; }
+  wrap.style.display = 'block';
+  tags.innerHTML = selectedGoals.map((g, i) => `
+    <div class="tag">
+      <span class="tag-text">${g}</span>
+      <button class="tag-rm" onclick="removeGoal(${i})"><span class="material-symbols-outlined" style="font-size:14px;">close</span></button>
+    </div>
+  `).join('');
+  // Update category card style
+  updateGoalCatStyles();
+}
+function removeGoal(i) { selectedGoals.splice(i, 1); renderGoalTags(); }
+function updateGoalCatStyles() {
+  Object.keys(exerciseGoals).forEach(k => {
+    const el = document.getElementById(`gcat-${k}`);
+    if (!el) return;
+    const hasAny = exerciseGoals[k].items.some(item => selectedGoals.includes(item));
+    el.classList.toggle('has-selection', hasAny);
+  });
+}
+
+// ══════════════════════════════════════════
+// KEYWORD CATEGORY GRID
+// ══════════════════════════════════════════
+function renderKwCatGrid() {
+  const grid = document.getElementById('kw-cat-grid');
+  grid.innerHTML = Object.entries(keywords).map(([k, v]) => `
+    <div class="cat-card" id="kwcat-${k}" onclick="openKwModal(${k})">
+      <div class="cat-icon"><span class="material-symbols-outlined">${v.icon}</span></div>
+      <span class="cat-label">${v.title}</span>
+    </div>
+  `).join('');
+}
+function openKwModal(category) {
+  tempKws = [...selectedKws];
+  const data = keywords[category];
+  document.getElementById('kw-modal-title').textContent = data.title;
+  document.getElementById('kw-modal-desc').textContent = data.desc;
+  document.getElementById('kw-items').innerHTML = data.items.map((item, i) => {
+    const sel = tempKws.includes(item);
+    return `<div class="item-card${sel?' sel':''}" id="kwi-${category}-${i}" onclick="toggleKwItem(${category},${i},'${escAttr(item)}')">
+      <span class="i-text">${item}</span>
+      <span class="material-symbols-outlined i-chk" style="${sel?'':'display:none'}">check_circle</span>
+    </div>`;
+  }).join('');
+  openModal('modal-kw');
+}
+function toggleKwItem(cat, idx, item) {
+  const el = document.getElementById(`kwi-${cat}-${idx}`);
+  const chk = el.querySelector('.i-chk');
+  const i = tempKws.indexOf(item);
+  if (i > -1) { tempKws.splice(i, 1); el.classList.remove('sel'); chk.style.display = 'none'; }
+  else { tempKws.push(item); el.classList.add('sel'); chk.style.display = ''; }
+}
+function confirmKws() {
+  selectedKws = [...tempKws];
+  closeKwModal();
+  renderKwTags();
+}
+function closeKwModal() {
+  closeModal('modal-kw');
+  tempKws = [];
+}
+function renderKwTags() {
+  const wrap = document.getElementById('kws-tags-wrap');
+  const tags = document.getElementById('kws-tags');
+  if (selectedKws.length === 0) { wrap.style.display = 'none'; return; }
+  wrap.style.display = 'block';
+  tags.innerHTML = selectedKws.map((k, i) => `
+    <div class="tag">
+      <span class="tag-text">${k}</span>
+      <button class="tag-rm" onclick="removeKw(${i})"><span class="material-symbols-outlined" style="font-size:14px;">close</span></button>
+    </div>
+  `).join('');
+  updateKwCatStyles();
+}
+function removeKw(i) { selectedKws.splice(i, 1); renderKwTags(); }
+function updateKwCatStyles() {
+  Object.keys(keywords).forEach(k => {
+    const el = document.getElementById(`kwcat-${k}`);
+    if (!el) return;
+    const hasAny = keywords[k].items.some(item => selectedKws.includes(item));
+    el.classList.toggle('has-selection', hasAny);
+  });
+}
+
+// ══════════════════════════════════════════
+// TITLE GENERATION
+// ══════════════════════════════════════════
+async function generateTitles() {
+  const apiKey = getApiKey();
+  if (!apiKey) { alert('설정(⚙️)에서 제미나이 API 키를 먼저 입력해주세요.'); openSettings(); return; }
+  if (selectedGoals.length === 0) { alert('운동계기를 최소 1개 이상 선택해주세요.'); return; }
+  if (selectedKws.length === 0) { alert('메인 키워드를 최소 1개 이상 선택해주세요.'); return; }
+
+  const goalsText = selectedGoals.join(', ');
+  const kwText = selectedKws.join(', ');
+  const btn = document.getElementById('gen-title-btn');
+  const loading = document.getElementById('title-loading');
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="material-symbols-outlined spin-icon">sync</span>생성 중...';
+  loading.classList.add('on');
+  document.getElementById('titles-section').style.display = 'none';
+
+  const prompt = `제목 작성 기준 (네이버 홈피드 최적화)
+
+입력 정보:
+계기(방문 동기): ${goalsText}
+메인 키워드: ${kwText}
+매장명: 바로피트니스 동탄점 (필수 포함)
+
+⚠️ 중요: 제목에는 마크다운 코드(** , # , - 등)를 절대 사용하지 마세요. 순수 텍스트만 출력하세요.
+
+필수 요소:
+- 60글자 이내 (공백 포함)
+- 계기 + 메인 키워드 + 바로피트니스 동탄점 (3가지 모두 포함)
+- 감정 자극 키워드 1개 이상
+- 구어체 사용
+
+출력 형식 (10개 제목)
+
+각 제목마다 다음 정보 포함:
+
+제목 [번호]: [60글자 이내 제목]
+유형: [유형]
+감정 키워드: [키워드]
+구조: [구조]
+클릭 포인트: [포인트]
+포함 요소: 계기(O) + 키워드(O) + 매장명(O)`;
+
+  try {
+    const content = await callGemini(prompt, apiKey);
+    const titles = [];
+    const lines = content.split('\n');
+    for (let i = 0; i < lines.length && titles.length < 10; i++) {
+      const line = lines[i].trim();
+      if (/^제목\s*\d+:/.test(line)) {
+        const m = line.match(/^제목\s*\d+:\s*(.+)/);
+        if (m && m[1]) {
+          let t = m[1].trim().replace(/^\[|\]$/g, '').replace(/\*\*/g,'').replace(/\*/g,'').trim();
+          if (t.length > 0) { titles.push(t); continue; }
+        }
+        if (i + 1 < lines.length) {
+          let next = lines[i+1].trim().replace(/^\[|\]$/g,'').replace(/\*\*/g,'').replace(/\*/g,'').trim();
+          if (next && !next.includes('포함 요소') && !next.includes('유형:') && !next.includes('감정 키워드:') && !/^제목\s*\d+/.test(next)) {
+            titles.push(next);
+          }
+        }
+      }
+    }
+    if (titles.length < 10) {
+      const re = /제목\s*\d+:\s*([^\n]+)/g;
+      let m;
+      const seen = new Set(titles);
+      while ((m = re.exec(content)) !== null && titles.length < 10) {
+        let t = m[1].trim().replace(/^\[|\]$/g,'').replace(/\*\*/g,'').trim();
+        if (t.length > 0 && !seen.has(t) && !t.includes('포함 요소') && !t.includes('유형:')) { titles.push(t); seen.add(t); }
+      }
+    }
+    if (titles.length === 0) throw new Error('제목 생성 실패. 다시 시도해주세요.');
+    currentTitles = titles;
+    selectedTitles = [];
+    renderTitles(titles);
+  } catch (err) {
+    alert('오류: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<span class="material-symbols-outlined">auto_awesome</span>제목 다시 생성하기';
+    loading.classList.remove('on');
+  }
+}
+function renderTitles(titles) {
+  const list = document.getElementById('titles-list');
+  list.innerHTML = titles.map((t, i) => `
+    <div class="title-item" id="ti-${i}" onclick="toggleTitle(${i})">
+      <span class="material-symbols-outlined t-icon">radio_button_unchecked</span>
+      <span class="t-text">${escHtml(t)}</span>
+    </div>
+  `).join('');
+  document.getElementById('titles-section').style.display = 'block';
+  document.getElementById('titles-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function toggleTitle(i) {
+  const title = currentTitles[i];
+  const el = document.getElementById(`ti-${i}`);
+  const icon = el.querySelector('.t-icon');
+  const idx = selectedTitles.indexOf(title);
+  if (idx > -1) {
+    selectedTitles.splice(idx, 1);
+    el.classList.remove('selected');
+    icon.textContent = 'radio_button_unchecked';
+  } else {
+    selectedTitles.push(title);
+    el.classList.add('selected');
+    icon.textContent = 'check_circle';
+  }
+  renderSelTitles();
+}
+function renderSelTitles() {
+  const wrap = document.getElementById('sel-titles-wrap');
+  document.getElementById('sel-title-cnt').textContent = selectedTitles.length;
+  if (selectedTitles.length === 0) { wrap.style.display = 'none'; return; }
+  wrap.style.display = 'block';
+  document.getElementById('sel-titles-tags').innerHTML = selectedTitles.map((t, i) => `
+    <div class="tag" style="white-space:normal; max-width:100%;">
+      <span class="tag-text" style="max-width:none; white-space:normal; line-height:1.4;">${i+1}. ${escHtml(t)}</span>
+    </div>
+  `).join('');
+}
+
+// ══════════════════════════════════════════
+// BLOG GENERATION (PLAIN TEXT)
+// ══════════════════════════════════════════
+async function generateBlog() {
+  const apiKey = getApiKey();
+  if (!apiKey) { alert('설정(⚙️)에서 제미나이 API 키를 먼저 입력해주세요.'); openSettings(); return; }
+  if (selectedGoals.length === 0) { alert('운동계기를 먼저 선택해주세요.'); return; }
+  if (selectedKws.length === 0) { alert('메인 키워드를 먼저 선택해주세요.'); return; }
+  if (selectedTitles.length === 0) { alert('제목을 먼저 생성하고 선택해주세요.'); return; }
+
+  const ok = confirm(`선택된 ${selectedTitles.length}개의 제목으로 원고를 생성하시겠습니까?\n\n생성 후 텍스트를 복사하여 네이버 블로그에 붙여넣기 할 수 있습니다.`);
+  if (!ok) return;
+
+  const goalsText = selectedGoals.join(', ');
+  const kwText = selectedKws.join(', ');
+  const ov = document.getElementById('loading-ov');
+  ov.classList.add('on');
+  generatedOutputs = [];
+
+  for (let i = 0; i < selectedTitles.length; i++) {
+    const title = selectedTitles[i];
+    document.getElementById('loading-msg').textContent = `원고 생성 중... (${i+1}/${selectedTitles.length})\n"${title}"`;
+    try {
+      const text = await generateOneBlogText(title, goalsText, kwText, apiKey);
+      generatedOutputs.push({ title, text });
+    } catch (err) {
+      generatedOutputs.push({ title, text: `[오류 발생]\n${err.message}\n\n다시 시도해주세요.` });
+    }
+    if (i < selectedTitles.length - 1) await delay(1000);
+  }
+
+  ov.classList.remove('on');
+  generatedOutputs.forEach(o => { if (!o.text.startsWith('[오류')) addPublicationLog(o.title); });
+  showOutputModal();
+}
+
+async function generateOneBlogText(titleText, goalsText, kwText, apiKey) {
+  const emphasisPoints = '넓은 공간(700평), 다양한 기구(80여 종), GX 프로그램(월 100회), 청결 관리';
+  const firstKw = kwText.split(',')[0].trim().replace(/\s+/g, '');
+
+  const prompt = `바로피트니스 동탄점 네이버 블로그 원고를 작성해주세요.
+
+⚠️ 필수 출력 규칙:
+- HTML 태그 절대 사용 금지
+- 마크다운 기호(**, ##, -, * 등) 절대 사용 금지
+- 순수 텍스트만 출력
+- 빈 줄로 문단 구분
+
+입력 정보:
+제목: ${titleText}
+운동계기: ${goalsText}
+메인 키워드: ${kwText}
+강조 포인트: ${emphasisPoints}
+작성자 관점: 바로피트니스 동탄점 운영진
+
+아래 형식으로 정확히 출력해주세요:
+
+${titleText}
+
+
+[인트로 - 운동계기에 공감하는 200자 내외. "저희", "회원분들", "저희 헬스장" 사용. 구어체.]
+
+
+■ [섹션1 제목]
+
+[내용 400자 내외. 구체적 정보와 데이터 포함.]
+
+
+■ [섹션2 제목]
+
+[내용 400자 내외. 실용적인 팁과 방법.]
+
+
+■ [섹션3 제목]
+
+[내용 400자 내외. 저희 헬스장의 강점 - ${emphasisPoints}]
+
+
+■ [섹션4 제목]
+
+[내용 300자 내외.]
+
+
+■ 마무리하며
+
+[방문 권유 내용 200자 내외. 행동 유도 메시지.]
+
+
+📍 위치: 경기 화성시 동탄중심상가1길 8 워터밸리 5층
+📞 문의: 031.8003.4986
+
+
+#바로피트니스동탄점 #${firstKw} #동탄헬스장 #동탄PT #헬스장추천 #운동시작 #피트니스
+
+출력 규칙 재확인: HTML 없이, 마크다운 없이, 순수 텍스트만 출력하세요.`;
+
+  return await callGemini(prompt, apiKey);
+}
+
+// ══════════════════════════════════════════
+// OUTPUT MODAL
+// ══════════════════════════════════════════
+function showOutputModal() {
+  const body = document.getElementById('output-body');
+  body.innerHTML = generatedOutputs.map((o, i) => `
+    <div class="output-block">
+      <div class="output-block-header">${i+1}/${generatedOutputs.length} — ${escHtml(o.title)}</div>
+      <textarea class="output-textarea" id="out-${i}" readonly>${escHtml(o.text)}</textarea>
+      <button class="copy-one-btn" onclick="copyOne(${i})">
+        <span class="material-symbols-outlined" style="font-size:16px;">content_copy</span>이 원고 복사하기
+      </button>
+    </div>
+  `).join('');
+
+  document.getElementById('output-modal-title').textContent = `생성 완료 (${generatedOutputs.length}개)`;
+  document.getElementById('copy-all-btn').innerHTML =
+    generatedOutputs.length === 1
+      ? '<span class="material-symbols-outlined">content_copy</span>원고 복사하기 (네이버 블로그 붙여넣기용)'
+      : `<span class="material-symbols-outlined">content_copy</span>전체 ${generatedOutputs.length}개 원고 복사하기`;
+
+  openModal('modal-output');
+}
+function copyOne(i) {
+  const ta = document.getElementById(`out-${i}`);
+  clipCopy(ta.value, `원고 ${i+1} 복사 완료! 네이버 블로그에 붙여넣기 하세요.`);
+}
+function copyAllOutputs() {
+  if (generatedOutputs.length === 1) {
+    const ta = document.getElementById('out-0');
+    clipCopy(ta.value, '복사 완료! 네이버 블로그에 붙여넣기 하세요.');
+  } else {
+    const all = generatedOutputs.map((o, i) =>
+      `▶ 원고 ${i+1}: ${o.title}\n${'─'.repeat(40)}\n\n${o.text}`
+    ).join('\n\n' + '═'.repeat(40) + '\n\n');
+    clipCopy(all, `${generatedOutputs.length}개 원고 전체 복사 완료!`);
+  }
+}
+async function clipCopy(text, msg) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      showToast(msg);
+    } else {
+      fallbackCopy(text, msg);
+    }
+  } catch (e) {
+    fallbackCopy(text, msg);
+  }
+}
+function fallbackCopy(text, msg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none;';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, 99999);
+  try { document.execCommand('copy'); showToast(msg); }
+  catch (e) { showToast('길게 눌러 텍스트를 선택 후 복사하세요'); }
+  document.body.removeChild(ta);
+}
+
+// ══════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function escAttr(s) {
+  return String(s).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+</script>
+</body>
+</html>
